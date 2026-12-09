@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087f8c">
+ <meta name="description" content="Ortho Smile Care dental clinic appointments and services">
+ <link rel="manifest" href="./manifest.json">
+ <link rel="apple-touch-icon" href="./icon-192.png">
 <title>Ortho Smile Care | Dental Clinic</title>
 <style>
 :root{--bg:#f2fafb;--card:#fff;--ink:#15383d;--muted:#627b80;--teal:#087f8c;--pale:#dff4f5;--line:#dcebed}
@@ -85,6 +88,13 @@ document.getElementById('booking').addEventListener('submit',function(e){
   const msg=`Hello Ortho Smile Care, I would like to request an appointment.%0AName: ${encodeURIComponent(patient)}%0APhone: ${encodeURIComponent(phone)}%0AService: ${encodeURIComponent(service)}%0APreferred date: ${encodeURIComponent(date)}%0ANote: ${encodeURIComponent(note)}`;
   window.open('https://wa.me/919930497073?text='+msg,'_blank','noopener');
 });
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.error('Service worker registration failed:', err));
+  });
+}
 </script>
 </body>
 </html>
